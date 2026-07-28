@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c1226" />
+    <meta name="description" content="MyTeacher IELTS preparation module" />
+    <title>MyTeacher IELTS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" id="app">
+      <section class="view active" id="home-view" aria-labelledby="home-title">
+        <header class="topbar">
+          <div class="brand"><span class="brand-mark">M</span><span>myteacher</span></div>
+          <button class="icon-btn" aria-label="Notifications"><span>◌</span><i></i></button>
+        </header>
+        <div class="greeting"><p>Salom, Sardor 👋</p><h1 id="home-title">Bugun target bandingizga<br>bir qadam yaqinlashing.</h1></div>
+        <section class="target-card">
+          <div class="target-top"><span>IELTS Academic</span><button class="link-btn" data-view="analytics-view">Tahlil</button></div>
+          <div class="band-row"><div><p class="eyebrow">CURRENT ESTIMATE</p><strong>6.0<span>–6.5</span></strong><small>Medium confidence</small></div><div class="target-ring"><b>7.0</b><span>target</span></div></div>
+          <div class="progress-label"><span>Targetga progress</span><b>58%</b></div><div class="progress"><i style="width:58%"></i></div>
+        </section>
+        <section class="section-head"><div><p class="eyebrow">DAILY PLAN</p><h2>Bugungi fokus</h2></div><span class="pill">22 min</span></section>
+        <button class="today-card" data-view="practice-view"><span class="today-icon">◈</span><span class="today-copy"><b>Reading: TFNG mastery</b><small>12 savol · evidence strategy · timed</small><em>Zaif savol turi · +60 XP</em></span><span class="arrow">→</span></button>
+        <div class="mini-grid">
+          <button class="metric-card" data-view="vocab-view"><span class="metric-icon purple">✦</span><b>18</b><small>Due vocabulary</small><em>8 min review</em></button>
+          <button class="metric-card" data-view="mock-view"><span class="metric-icon orange">◷</span><b>1</b><small>Mock this week</small><em>Start mini mock</em></button>
+        </div>
+        <section class="section-head compact"><div><p class="eyebrow">SKILL MAP</p><h2>Sizning kuch profilingiz</h2></div></section>
+        <div class="skills" id="skill-cards"></div>
+      </section>
+
+      <section class="view" id="practice-view" aria-labelledby="practice-title">
+        <header class="lesson-top"><button class="back-btn" data-view="home-view">‹</button><div><span class="eyebrow">READING · TIMED DRILL</span><b id="practice-title">True / False / Not Given</b></div><div class="timer" id="practice-timer">08:00</div></header>
+        <div class="lesson-progress"><i id="lesson-progress" style="width:8%"></i></div>
+        <article class="passage"><span class="passage-tag">PASSAGE 1 · URBAN GARDENS</span><h2>Food between the buildings</h2><p id="passage-copy">Across many dense cities, residents are using unused roofs and vacant plots to grow food. Early projects were often started by volunteers, but several city councils now provide small grants and access to water. Researchers say the gardens do not replace large-scale farming; their value lies instead in supplying fresh produce locally and in bringing neighbours together.</p></article>
+        <section class="question-card"><p class="q-number" id="q-number">QUESTION 1 OF 3</p><h1 id="question-text">City councils were responsible for starting the first urban gardens.</h1><p class="helper">Do the following statements agree with the information in the passage?</p><div class="answer-stack" id="answer-options"></div></section>
+        <div class="lesson-actions"><button class="secondary" data-view="home-view">Save & exit</button><button class="primary" id="check-answer" disabled>Javobni tekshirish</button></div>
+        <div class="feedback-sheet hidden" id="feedback-sheet" role="dialog" aria-modal="true"><div class="sheet-handle"></div><span id="feedback-badge">STRATEGY FEEDBACK</span><h2 id="feedback-title"></h2><p id="feedback-body"></p><div class="evidence"><b>Evidence in text</b><span id="evidence-text"></span></div><div class="next-tip"><span>✦</span><p id="next-tip"></p></div><button class="primary full" id="next-question">Davom etish</button></div>
+      </section>
+
+      <section class="view" id="writing-view" aria-labelledby="writing-title">
+        <header class="lesson-top"><button class="back-btn" data-view="home-view">‹</button><div><span class="eyebrow">WRITING TASK 2</span><b id="writing-title">Opinion essay</b></div><div class="timer" id="writing-timer">40:00</div></header>
+        <div class="writing-prompt"><span class="passage-tag">TASK PROMPT</span><p>Some people believe universities should focus on practical skills that lead directly to employment. Others think the primary purpose of university education is to develop knowledge for its own sake.</p><b>Discuss both views and give your own opinion.</b></div>
+        <div class="editor-wrap"><div class="editor-meta"><span id="word-count">0 / 250 words</span><span id="save-state">Saved locally</span></div><textarea id="essay" placeholder="Write your answer here..." aria-label="Essay editor"></textarea></div>
+        <div class="lesson-actions"><button class="secondary" id="save-draft">Save draft</button><button class="primary" id="evaluate-essay">AI baholash</button></div>
+        <div class="evaluation hidden" id="evaluation"><div class="eval-heading"><div><span class="eyebrow">AI PRACTICE ESTIMATE</span><h2>6.0–6.5 <small>medium confidence</small></h2></div><span class="estimate-tag">Not official</span></div><div class="rubric"><div><span>Task Response</span><b>6.0</b><i style="width:60%"></i></div><div><span>Coherence & Cohesion</span><b>6.5</b><i style="width:65%"></i></div><div><span>Lexical Resource</span><b>6.0</b><i style="width:60%"></i></div><div><span>Grammar Range & Accuracy</span><b>6.0</b><i style="width:60%"></i></div></div><div class="next-tip"><span>✦</span><p><b>Highest impact fix:</b> Har body paragraphda bitta asosiy idea, uning izohi va misolini to‘liq rivojlantiring.</p></div></div>
+      </section>
+
+      <section class="view" id="speaking-view" aria-labelledby="speaking-title">
+        <header class="lesson-top"><button class="back-btn" data-view="home-view">‹</button><div><span class="eyebrow">SPEAKING · PART 2</span><b id="speaking-title">Long turn practice</b></div></header>
+        <article class="cue-card"><span class="passage-tag">CUE CARD</span><h1>Describe a place in your city that you enjoy visiting.</h1><p>You should say:</p><ul><li>where it is</li><li>what you do there</li><li>who you go with</li></ul><b>and explain why you enjoy visiting this place.</b></article>
+        <section class="recorder"><span class="eyebrow">YOUR RESPONSE</span><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><strong id="recording-time">00:00</strong><p id="recording-status">1 daqiqa tayyorgarlikdan so‘ng yozib oling</p><button class="record-btn" id="record-btn"><span>●</span> Record answer</button></section>
+        <section class="coach-card"><span>AI COACH</span><p>Real-time coaching faqat practice rejimida. U rasmiy IELTS bahosi emas.</p><div><b>Fluency</b><i></i><b>Pronunciation</b><i></i></div></section>
+      </section>
+
+      <section class="view" id="vocab-view" aria-labelledby="vocab-title">
+        <header class="lesson-top"><button class="back-btn" data-view="home-view">‹</button><div><span class="eyebrow">SPACED REPETITION</span><b id="vocab-title">Today’s vocabulary</b></div><span class="pill">18 due</span></header>
+        <div class="vocab-progress"><span id="vocab-index">1 / 3</span><i id="vocab-progress-bar" style="width:33%"></i></div>
+        <section class="flashcard" id="flashcard"><span id="card-topic">URBAN LIFE · COLLOCATION</span><h1 id="card-front">alleviate</h1><p id="card-hint">Tap to reveal the meaning</p><div id="card-back" class="hidden"><b>yengillashtirmoq, kamaytirmoq</b><p>New parks can <em>alleviate traffic congestion</em> in city centres.</p></div></section>
+        <p class="recall-label">Qanchalik oson esladingiz?</p><div class="recall-buttons" id="recall-buttons"><button data-rating="Again">Again</button><button data-rating="Hard">Hard</button><button data-rating="Good">Good</button><button data-rating="Easy">Easy</button></div>
+      </section>
+
+      <section class="view" id="mock-view" aria-labelledby="mock-title">
+        <header class="lesson-top"><button class="back-btn" data-view="home-view">‹</button><div><span class="eyebrow">EXAM SIMULATOR</span><b id="mock-title">Mini Mock Test</b></div></header>
+        <section class="mock-hero"><span>EST. 42 MINUTES</span><h1>Focused mock, real timing.</h1><p>Listening, Reading va Writing bo‘yicha targetga mos diagnostik mock.</p><div class="mock-parts"><div><b>01</b><span>Listening<br><small>10 questions · 9 min</small></span></div><div><b>02</b><span>Reading<br><small>12 questions · 15 min</small></span></div><div><b>03</b><span>Writing<br><small>1 task · 18 min</small></span></div></div><label class="check"><input type="checkbox" id="mock-check"> Men mock qoidalarini tushunaman: hint va feedback faqat yakunda ochiladi.</label><button class="primary full" id="start-mock" disabled>Mockni boshlash</button></section>
+      </section>
+
+      <section class="view" id="analytics-view" aria-labelledby="analytics-title">
+        <header class="lesson-top"><button class="back-btn" data-view="home-view">‹</button><div><span class="eyebrow">LEARNING ANALYTICS</span><b id="analytics-title">Sizning profilingiz</b></div></header>
+        <section class="analytics-summary"><div><span>ESTIMATED BAND</span><b>6.0–6.5</b><small>medium confidence</small></div><div><span>TARGET DATE</span><b>Nov 18</b><small>112 days left</small></div></section>
+        <section class="chart-card"><div class="section-head compact"><div><p class="eyebrow">SKILL PROFILE</p><h2>Strength radar</h2></div><span class="legend">Current</span></div><div class="radar"><div class="radar-shape"></div><div class="radar-label top">Listening <b>6.5</b></div><div class="radar-label right">Reading <b>5.5</b></div><div class="radar-label bottom">Writing <b>6.0</b></div><div class="radar-label left">Speaking <b>6.0</b></div></div></section>
+        <section class="weak-card"><p class="eyebrow">HIGHEST-IMPACT WEAKNESS</p><h2>True / False / Not Given</h2><p>Timed accuracy 52% · Target 75%</p><div class="progress"><i style="width:52%"></i></div><button class="link-btn" data-view="practice-view">Targeted drill boshlash →</button></section>
+      </section>
+
+      <nav class="bottom-nav" aria-label="Main navigation"><button class="nav-item active" data-view="home-view"><span>⌂</span>Home</button><button class="nav-item" data-view="practice-view"><span>◫</span>Practice</button><button class="nav-item" data-view="mock-view"><span>◷</span>Mock</button><button class="nav-item" data-view="analytics-view"><span>◌</span>Progress</button></nav>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
